@@ -1,30 +1,6 @@
 # my_llm_research
 The ideas presented here were developed in collaboration with AI.
 
-## Infinite-RoSA (v2.0)
-
-> **Dense Every-Token Retrieval for RWKV-8 via Dynamic Context-Adapted Rank-$K$ Attractors and Speculative Prefetching**
-
-#### Abstract (English)
-
-This proposal specifies **Infinite-RoSA v2.0**, an architecture that deepens the mathematical foundation of RWKV-8's **RoSA (Rank-One State Architecture)** to seamlessly integrate a 10GB+ parametric external memory corpus into local LLMs with strictly $O(1)$ time complexity and zero additional VRAM consumption.
-
-Infinite-RoSA v2.0 addresses two critical bottlenecks of previous state-space memory models: **multi-memory crosstalk noise** during synthesis and **geometric misalignment** between precomputed static bases and dynamic input contexts.
-
-The architecture introduces three mathematical and systems-level innovations:
-1. **Crosstalk-Free Rank-$K$ State Addition**: Eliminates cross-term noise ($\sum_{i \neq j} w_i w_j k_i v_j^T$) by applying direct-sum Rank-$K$ outer-product additions onto the state matrix:
-   $$S_{\text{att}} = \sum_{i \in B_q} w_i \left( k_i' {v_i'}^T \right)$$
-   $$S_t = \text{diag}(e^{-\mathbf{w}}) \cdot S_{t-1} + k_t v_t^T + \alpha \cdot S_{\text{att}}$$
-2. **Dynamic Context-Adapted Adapter**: A lightweight runtime layer conditioned on query $q_t$ that aligns precomputed static memory bases $(k_i, v_i)$ with the current hidden space geometry:
-   $$k_i' = k_i + \text{MLP}_k(k_i \odot q_t) \quad , \quad v_i' = v_i + \text{MLP}_v(v_i \odot q_t)$$
-3. **IVF Speculative Cluster Prefetching**: Uses probabilistic centroid transition paths $P(C_m \mid q_t, \Delta q_t)$ to asynchronously stream candidate memory blocks from CPU/NVMe storage into VRAM L1 cache via CUDA Streams, bypassing I/O stalls during decoding.
-
-By harmonizing continuous **Hopfield Attractor Dynamics** ( $\beta_t = \beta_0 \cdot g(q_t)$ ) with RWKV's inherent **Time Decay** ( $e^{-\mathbf{w}}$ ), Infinite-RoSA v2.0 achieves dense every-token retrieval with high factual accuracy, zero crosstalk noise, and robust noise tolerance.
-
-[Full Document](./idea4_2.md)
-
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23105431.svg)](https://doi.org/10.5281/zenodo.23105431)
-
 ## H-RWKV (Hamiltonian RWKV)
 
 > **Constant-Memory $\mathcal{O}(1)$ Iterative Reasoning via Phase-Space Attractor Dynamics and Implicit Function Theorem**
